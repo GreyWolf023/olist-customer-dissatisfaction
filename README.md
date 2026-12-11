@@ -20,9 +20,27 @@ An end-to-end data mining and machine learning case study analysing **95,823 del
 
 ---
 
+## Visual Highlights
+
+| Delivery Timeliness vs Dissatisfaction | Dissatisfaction by Order Segment (`k = 4`) |
+|---|---|
+| ![Dissatisfaction rate by delivery timeliness](figures/2_rate_by_lateness.png) | ![Dissatisfaction rate by order cluster](figures/7_cluster_dissatisfaction.png) |
+
+| Top 10 Random Forest Feature Importances | ROC Curves (Held-Out Test Set) |
+|---|---|
+| ![Top 10 feature importances](figures/10_feature_importance.png) | ![ROC curves](figures/9_roc_curves.png) |
+
+| Random Forest Confusion Matrix (Test Set) | Product Categories (Lowest vs Highest) |
+|---|---|
+| ![Confusion matrix](figures/8_confusion_matrix.png) | ![Dissatisfaction by product category](figures/4_rate_by_category.png) |
+
+*(Additional plots—class balance, delivery time density, feature correlations, elbow/silhouette curves, and Orange validation outputs—are available in [`figures/`](figures/).)*
+
+---
+
 ## Dataset & Leakage-Free Pipeline
 
-- **Source:** [Brazilian E-Commerce Public Dataset by Olist (Kaggle)](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) (`CC BY-NC-SA 4.0`).
+- **Source:** [Brazilian E-Commerce Public Dataset by Olist (Kaggle)](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) (`CC BY-NC-SA 4.0`). See [`data/README.md`](data/README.md) for setup instructions.
 - **Tables Integrated:** `orders`, `customers`, `order_items`, `order_payments`, `order_reviews`, `products`, `sellers`, `geolocation`, and `category_translation`.
 - **Key Data Cleaning Decisions:**
   - Collapsed `261,831` duplicate geolocation rows (`26.2%` of `1,000,163`) to `19,015` unique zip-code prefixes via mean coordinates.
@@ -42,8 +60,10 @@ An end-to-end data mining and machine learning case study analysing **95,823 del
 | Logistic Regression (Weighted) | 0.806 | 0.338 | 0.536 | 0.415 | 0.750 |
 | **Random Forest (Weighted)** | **0.820** | **0.363** | **0.537** | **0.433** | **0.758** |
 
-- **Cross-Tool Validation:** Results were independently replicated in **Orange Data Mining** (Logistic Regression `ROC-AUC 0.750 / F1 0.415`; Random Forest `ROC-AUC 0.759 / F1 0.443`), confirming findings were not tool-specific.
+- **Cross-Tool Validation:** Results were independently replicated in **Orange Data Mining** ([`workflows/olist_orange_workflow.ows`](workflows/olist_orange_workflow.ows); Logistic Regression `ROC-AUC 0.750 / F1 0.415`; Random Forest `ROC-AUC 0.759 / F1 0.443`), confirming findings were not tool-specific.
 - **Operational Cost Trade-Off:** Because roughly 6 in 10 Random Forest alerts are false alarms (`2,310` false positives vs `1,317` true positives), the model should trigger **low-cost proactive support** (such as delay notifications or check-ins), not expensive interventions.
+
+![Orange cross-check workflow](figures/11_orange_workflow.png)
 
 ---
 
@@ -78,7 +98,17 @@ An end-to-end data mining and machine learning case study analysing **95,823 del
 
 ---
 
-## Analytical Scope & Deliverables
+## Repository Structure
 
-- Full methodology, preprocessing checks, model benchmarks, and business recommendations are documented in this case study.
-- Source dataset: [Brazilian E-Commerce Public Dataset by Olist (Kaggle)](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) (`CC BY-NC-SA 4.0`).
+```text
+olist-customer-dissatisfaction/
+├── README.md
+├── .gitignore
+├── data/
+│   └── README.md                         # Instructions & Kaggle dataset link (raw CSVs excluded)
+├── notebooks/
+│   └── Olist_dm_analysis.ipynb           # Full EDA, CV pipelines, RF/LR benchmarks, K-means & plots
+├── workflows/
+│   └── olist_orange_workflow.ows         # 11-node Orange workflow for independent cross-validation
+└── figures/                              # 10 Python matplotlib plots + 4 Orange validation outputs
+```
