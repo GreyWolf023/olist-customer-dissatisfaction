@@ -1,0 +1,14 @@
+# Raw and derived Olist datasets (download from Kaggle into ./data)
+data/*.csv
+notebooks/*.csv
+*.csv
+
+# Python / Jupyter artifacts
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+*.pyc
+
+# OS files
+.DS_Store
+Thumbs.db
